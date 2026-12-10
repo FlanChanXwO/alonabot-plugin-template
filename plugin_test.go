@@ -18,7 +18,7 @@ func TestCommands(t *testing.T) {
 	} {
 		t.Run(scenario.name, func(t *testing.T) {
 			p := New()
-			h := plugintest.Start(t, plugintest.Plugin(p), plugintest.Config(p, scenario.config))
+			h := plugintest.New(t).Plugin(p).Config(p, scenario.config).Start()
 			user := plugintest.User{ID: "example-user"}
 			h.Text(plugintest.Private(user.ID), user, "/hello").RequireReply(t, scenario.want)
 		})

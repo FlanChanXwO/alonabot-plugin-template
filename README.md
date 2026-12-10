@@ -2,7 +2,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-Create an AlonaBot Go plugin with the Core coding standards, integration testing, i18n, bilingual documentation and GitHub automation already in place. This repository is intended to be published as `FlanChanXwO/alonabot-plugin-template`, based on the organization template `AlonaBot/alonabot-plugin-template`. Official and personal plugins can use the same layout and contribution workflow.
+Create an AlonaBot Go plugin with the Core coding standards, integration testing, i18n, bilingual documentation and GitHub automation already in place. This repository is maintained as `FlanChanXwO/alonabot-plugin-template`, based on the organization template `AlonaBot/alonabot-plugin-template`. Official and personal plugins can use the same layout and contribution workflow.
 
 ## Create your plugin
 
@@ -20,13 +20,13 @@ Review these replacements before developing:
 | Location | Replace or review |
 | --- | --- |
 | [go.mod](go.mod), Go imports | `github.com/OWNER/alonabot-plugin-example` → your module path |
-| [plugin.go](plugin.go), [plugin_test.go](plugin_test.go), [internal/example](internal/example) | `example` package and implementation directory → your Go package name |
+| [plugin.go](plugin.go), [plugin_test.go](plugin_test.go) | `example` package → your Go package name |
 | [cmd/alonabot-plugin-example](cmd/alonabot-plugin-example) | executable directory → `alonabot-plugin-<name>` |
 | [plugin.yaml](plugin.yaml) | ID, name, author, source and description; source must match the new repository |
 | [LICENSE](LICENSE) | `OWNER` and copyright year |
 | Documentation, public skills and GitHub settings | renamed paths, project introduction, labels, optional assignees and repository URLs |
 
-The script replaces the module path, imports, package names, directories, plugin ID/name/source/author, copyright holder and matching public text. Edit the description, copyright year and project-specific documentation yourself. Instructions for manual replacement are in [development](docs/development.md).
+The script replaces the module path, imports, package names, directories, plugin ID/name/source/author, copyright holder and matching public text. Edit the description, copyright year and project-specific documentation yourself. Instructions for manual replacement are in [development](docs/agent/development.md).
 
 ## Run the example
 
@@ -39,13 +39,13 @@ env GOTOOLCHAIN=(go env GOVERSION) go -C (go list -m -f '{{.Dir}}' github.com/Al
 alonabot run . --data-dir ./data
 ```
 
-Add the Go bin directory to PATH. Type `/hello` in the interactive terminal: the default reply is `Hello AlonaBot`. Development mode reloads source changes. Configuration, supported locales and platform usage are described in [usage](docs/usage.md).
+Add the Go bin directory to PATH. Type `/hello` in the interactive terminal: the default reply is `Hello AlonaBot`. Development mode reloads source changes. Configuration, supported locales and platform usage are described in [usage](README.md#configuration-and-languages).
 
 Go resolves `latest` to a concrete version and updates `go.mod`/`go.sum`. Review those changes in your derived repository. CI and releases retain the organization template's `go get ...@latest` step.
 
 ## Develop, test and release
 
-`plugin.go` constructs the plugin, `internal/example/register.go` registers all commands, `internal/example/handler/` holds one file per command, and business logic belongs to `internal/example/`. `cmd/alonabot-plugin-example/main.go` calls `sdk.Run`. Commands use the root plugin directly.
+`plugin.go` constructs the plugin, registers hello and replies. Keep simple plugins in one file; split independent business responsibilities when they arise. `cmd/alonabot-plugin-example/main.go` calls `sdk.Run`. Commands use the root plugin directly.
 
 ```fish
 go build ./...
@@ -58,8 +58,12 @@ alonabot pack . --target linux/amd64 --out bin
 
 [plugin_test.go](plugin_test.go) is an integration test using real Core and a test Adapter. For releases, update `plugin.yaml` and both `changelog/<version>/en-US.md` and `zh-CN.md`, then push a matching `v*` tag. The release workflow packages five platforms using `scripts/release.sh` and publishes bilingual notes.
 
-- [Usage](docs/usage.md) · [Development](docs/development.md) · [Releasing](docs/releasing.md)
-- [Contributing](CONTRIBUTING.md) · [Coding standards](docs/coding-standards.md)
+- [Usage](README.md#configuration-and-languages) · [Development](docs/agent/development.md) · [Releasing](docs/agent/releasing.md)
+- [Contributing](CONTRIBUTING.md) · [Coding standards](docs/agent/coding-standards.md)
 - [Component development documentation](https://alonabot.github.io/)
 
 [MIT License](LICENSE)
+
+## Configuration and languages
+
+`recipient` in `plugin_config_schema.json` defaults to `AlonaBot`; set it to `World` for `Hello World`. Replies use `c.T` and the conversation locale; Simplified Chinese replies use `你好，AlonaBot`. Command descriptions are in `plugin.go`, with catalogs in `i18n/en-US.json` and `i18n/zh-CN.json`. Keep configuration and catalogs in sync with the feature.
