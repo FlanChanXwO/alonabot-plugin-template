@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# 校验发行身份，打包模板源码或五平台插件，并生成双语发布说明。
+# 校验组件身份，打包五平台归档并从双语 changelog 生成发布说明。
 # 用法：scripts/release.sh v0.1.0 OWNER/alonabot-plugin-example
 set -euo pipefail
 
@@ -19,10 +19,7 @@ if [[ "$tag" != "v$version" ]]; then
   echo "tag $tag does not match plugin.yaml version $version" >&2
   exit 1
 fi
-template=false
-if [[ "$repo" == FlanChanXwO/alonabot-plugin-template && "$source" == github.com/OWNER/alonabot-plugin-example ]]; then
-  template=true
-elif [[ "$source" != "github.com/$repo" ]]; then
+if [[ "$source" != "github.com/$repo" ]]; then
   echo "plugin.yaml source $source does not match github.com/$repo" >&2
   exit 1
 fi
@@ -35,24 +32,17 @@ done
 
 # 2. 每次使用干净的打包目录，防止上传旧版本资产。
 rm -rf dist
-if [[ "$template" == true ]]; then
-  # 模板保留占位身份，源码归档直接取自发行提交。
-  mkdir -p dist
-  git archive --format=tar.gz --prefix="alonabot-plugin-template-$version/" \
-    --output="dist/alonabot-plugin-template-$version.tar.gz" HEAD
-else
-  args=()
-  for target in "${targets[@]}"; do
-    args+=(--target "$target")
-  done
-  alonabot pack . "${args[@]}" --out dist
-  for archive in dist/*.tar.gz; do
-    if ! tar -tzf "$archive" | grep -x LICENSE > /dev/null; then
-      echo "Archive is missing LICENSE: $archive" >&2
-      exit 1
-    fi
-  done
-fi
+args=()
+for target in "${targets[@]}"; do
+  args+=(--target "$target")
+done
+alonabot pack . "${args[@]}" --out dist
+for archive in dist/*.tar.gz; do
+  if ! tar -tzf "$archive" | grep -x LICENSE > /dev/null; then
+    echo "Archive is missing LICENSE: $archive" >&2
+    exit 1
+  fi
+done
 
 # 3. 保留 fenced code，省略版本标题，将分类统一为三级标题。
 {

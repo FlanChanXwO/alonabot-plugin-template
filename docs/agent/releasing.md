@@ -1,5 +1,7 @@
 # 打包与发布自己的插件
 
+本页说明派生插件的打包与发布。模板仓库维护 `main` 和开发示例，Release 工作流只在派生仓库运行。
+
 按[开发指南](development.md)准备环境后，验证并生成本地归档：
 
 ```fish
@@ -26,8 +28,6 @@ git push origin v0.1.0
 ```
 
 ## 自动发布
-
-本模板仓库发布保留示例身份的 `alonabot-plugin-template-<版本>.tar.gz` 源码归档，包含改名脚本、共享技能、文档和示例。解压后执行 `scripts/rename.sh` 创建插件。派生仓库设置自己的 `source` 后，按下述流程生成五平台插件包。
 
 推送 `v*` 标签触发 [.github/workflows/release.yml](../../.github/workflows/release.yml)。工作流沿用 `go get ...@latest` 拉取 SDK，构建对应 CLI，运行测试、vet 与 `alonabot check .`，再调用 [scripts/release.sh](../../scripts/release.sh)：
 
