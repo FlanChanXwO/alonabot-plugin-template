@@ -2,7 +2,7 @@
 
 [English](README.md) · [简体中文](README.zh-CN.md)
 
-从这个模板创建 AlonaBot Go 插件，直接使用 Core 编码规范、集成测试、i18n、双语文档和 GitHub 自动化。本仓基于组织模板 `AlonaBot/alonabot-plugin-template`，计划发布为 `FlanChanXwO/alonabot-plugin-template`。官方插件与个人插件共用这套布局和贡献流程。
+从这个模板创建 AlonaBot Go 插件，直接使用 Core 编码规范、集成测试、i18n、双语文档和 GitHub 自动化。本仓基于组织模板 `AlonaBot/alonabot-plugin-template`，发布于 `FlanChanXwO/alonabot-plugin-template`。官方插件与个人插件共用这套布局和贡献流程。
 
 ## 创建插件
 
@@ -20,13 +20,13 @@ bash scripts/rename.sh AlonaBot builtin
 | 位置 | 替换或检查内容 |
 | --- | --- |
 | [go.mod](go.mod)、Go import | `github.com/OWNER/alonabot-plugin-example` → 自己的 module 路径 |
-| [plugin.go](plugin.go)、[plugin_test.go](plugin_test.go)、[internal/example](internal/example) | `example` 包名与实现目录 → 自己的 Go 包名 |
+| [plugin.go](plugin.go)、[plugin_test.go](plugin_test.go) | `example` 包名 → 自己的 Go 包名 |
 | [cmd/alonabot-plugin-example](cmd/alonabot-plugin-example) | 可执行入口目录 → `alonabot-plugin-<name>` |
 | [plugin.yaml](plugin.yaml) | ID、名称、作者、来源和描述；source 与新仓库一致 |
 | [LICENSE](LICENSE) | `OWNER` 与版权年份 |
 | 文档、公共技能与 GitHub 设置 | 改名后的路径、项目介绍、标签、按需配置的指派人与仓库 URL |
 
-脚本替换 module、import、包名、目录、插件 ID/name/source/author、版权人和对应公共文本。描述、版权年份与项目特有文档手动修改。手动替换步骤见[开发指南](docs/development.zh-CN.md)。
+脚本替换 module、import、包名、目录、插件 ID/name/source/author、版权人和对应公共文本。描述、版权年份与项目特有文档手动修改。手动替换步骤见[开发指南](docs/agent/development.md)。
 
 ## 运行示例
 
@@ -39,13 +39,13 @@ env GOTOOLCHAIN=(go env GOVERSION) go -C (go list -m -f '{{.Dir}}' github.com/Al
 alonabot run . --data-dir ./data
 ```
 
-将 Go bin 目录加入 PATH。在交互终端输入 `/hello`，默认回复 `Hello AlonaBot`。开发模式会在源码变化后重载。配置、语言和平台使用见[使用指南](docs/usage.zh-CN.md)。
+将 Go bin 目录加入 PATH。在交互终端输入 `/hello`，默认回复 `Hello AlonaBot`。开发模式会在源码变化后重载。配置、语言和平台使用见[使用指南](README.zh-CN.md#配置与语言)。
 
 Go 会将 `latest` 解析为具体版本并更新 `go.mod`/`go.sum`，派生仓库中应审阅这些变化。CI 与发布保留组织模板的 `go get ...@latest` 步骤。
 
 ## 开发、测试与发布
 
-`plugin.go` 创建插件，`internal/example/register.go` 集中登记全部命令，`internal/example/handler/` 每个命令一个文件，业务逻辑归 `internal/example/`。`cmd/alonabot-plugin-example/main.go` 调用 `sdk.Run`。命令直接登记在根插件。
+`plugin.go` 集中创建插件、登记 hello 命令并回复，简单插件沿用单文件。出现独立业务职责时再拆分。`cmd/alonabot-plugin-example/main.go` 调用 `sdk.Run`。命令直接登记在根插件。
 
 ```fish
 go build ./...
@@ -58,8 +58,12 @@ alonabot pack . --target linux/amd64 --out bin
 
 [plugin_test.go](plugin_test.go) 使用真实 Core 与测试 Adapter 进行集成测试。发布时更新 `plugin.yaml` 与 `changelog/<版本>/en-US.md`、`zh-CN.md`，推送匹配的 `v*` 标签。发布工作流通过 `scripts/release.sh` 打包五平台归档并生成双语说明。
 
-- [使用](docs/usage.zh-CN.md) · [开发](docs/development.zh-CN.md) · [发布](docs/releasing.zh-CN.md)
-- [贡献指南](CONTRIBUTING.zh-CN.md) · [编码规范](docs/coding-standards.zh-CN.md)
+- [使用](README.zh-CN.md#配置与语言) · [开发](docs/agent/development.md) · [发布](docs/agent/releasing.md)
+- [贡献指南](CONTRIBUTING.zh-CN.md) · [编码规范](docs/agent/coding-standards.md)
 - [组件开发文档](https://alonabot.github.io/)
 
 [MIT License](LICENSE)
+
+## 配置与语言
+
+`plugin_config_schema.json` 的 `recipient` 默认 `AlonaBot`，改为 `World` 后英文回复为 `Hello World`。回复经 `c.T` 选择会话语言，简体中文回复为 `你好，AlonaBot`。命令说明在 `plugin.go`，词典在 `i18n/en-US.json` 和 `i18n/zh-CN.json`；修改功能时同步实际使用的配置与词典。

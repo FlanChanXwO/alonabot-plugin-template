@@ -25,7 +25,7 @@ if ! grep -qx 'module github.com/OWNER/alonabot-plugin-example' go.mod; then
   echo "This script requires an unrenamed template" >&2
   exit 1
 fi
-if [[ "$name" != example && -e "cmd/alonabot-plugin-$name" ]] || [[ "$package_name" != example && -e "internal/$package_name" ]]; then
+if [[ "$name" != example && -e "cmd/alonabot-plugin-$name" ]]; then
   echo "Destination directory already exists" >&2
   exit 1
 fi
@@ -34,7 +34,6 @@ fi
 while IFS= read -r -d '' file; do
   sed -e "s|OWNER|$owner|g" \
       -e "s|alonabot-plugin-example|alonabot-plugin-$name|g" \
-      -e "s|internal/example|internal/$package_name|g" \
       -e "s|package example|package $package_name|g" \
       -e "s|Package example|Package $package_name|g" \
       "$file" > "$file.rename-tmp"
@@ -45,8 +44,5 @@ done < <(find . \( -name .git -o -name .codex -o -name .claude -o -name .serena 
 # 2. 普通目录移动保持与替换后的 import 一致。
 if [[ "$name" != example ]]; then
   mv cmd/alonabot-plugin-example "cmd/alonabot-plugin-$name"
-fi
-if [[ "$package_name" != example ]]; then
-  mv internal/example "internal/$package_name"
 fi
 echo "Renamed to github.com/$owner/alonabot-plugin-$name (Go package: $package_name)"
