@@ -1,4 +1,4 @@
-# 按版本标签构建模板源码或派生插件五平台归档，并发布双语说明。
+# 按版本标签构建插件五平台归档，并发布双语版本说明。
 name: Release
 
 on:
@@ -10,6 +10,7 @@ permissions:
 
 jobs:
   release:
+    if: github.repository != 'FlanChanXwO/alonabot-plugin-template'
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -36,7 +37,7 @@ jobs:
       - run: go vet ./...
       - run: alonabot check .
 
-      - name: Package release archives
+      - name: Package five platforms
         run: scripts/release.sh "$GITHUB_REF_NAME" "$GITHUB_REPOSITORY"
 
       - name: Publish GitHub Release

@@ -4,8 +4,6 @@
 
 从这个模板创建 AlonaBot Go 插件，直接使用 Core 编码规范、集成测试、i18n、双语文档和 GitHub 自动化。本仓基于组织模板 `AlonaBot/alonabot-plugin-template`，发布于 `FlanChanXwO/alonabot-plugin-template`。官方插件与个人插件共用这套布局和贡献流程。
 
-也可从 Releases 下载 `alonabot-plugin-template-<版本>.tar.gz` 源码归档，解压后运行下述改名脚本。
-
 ## 创建插件
 
 1. 在 GitHub 选择 **Use this template → Create a new repository**，仓库名使用 `alonabot-plugin-<name>`。
