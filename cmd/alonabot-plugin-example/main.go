@@ -9,6 +9,7 @@ import (
 	plugin "github.com/OWNER/alonabot-plugin-example"
 )
 
+// main 装配示例插件并启动交互运行，失败时记录原因并退出。
 func main() {
 	if err := sdk.Run(plugin.New()); err != nil {
 		slog.Error("Example plugin stopped", "error", err)
