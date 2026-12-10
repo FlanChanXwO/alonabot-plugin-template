@@ -4,6 +4,8 @@
 
 Create an AlonaBot Go plugin with the Core coding standards, integration testing, i18n, bilingual documentation and GitHub automation already in place. This repository is maintained as `FlanChanXwO/alonabot-plugin-template`, based on the organization template `AlonaBot/alonabot-plugin-template`. Official and personal plugins can use the same layout and contribution workflow.
 
+You can also download `alonabot-plugin-template-<version>.tar.gz` from Releases, extract it and run the rename script below.
+
 ## Create your plugin
 
 1. Choose **Use this template → Create a new repository** on GitHub. Name the repository `alonabot-plugin-<name>`.

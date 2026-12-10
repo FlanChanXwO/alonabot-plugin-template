@@ -3,7 +3,7 @@
 id: alonabot-plugin-example
 name: alonabot-plugin-example
 description: A starting point for AlonaBot plugins
-version: 0.1.0
+version: 0.1.1
 author: OWNER
 source: github.com/OWNER/alonabot-plugin-example
 role: plugin
