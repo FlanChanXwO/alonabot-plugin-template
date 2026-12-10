@@ -2,7 +2,7 @@
 name: PR metadata
 
 on:
-  pull_request_target:
+  pull_request:
     branches: [main]
     types: [opened, edited, reopened, synchronize, ready_for_review]
 
@@ -12,7 +12,7 @@ permissions:
 jobs:
   metadata:
     name: PR description
-    if: github.event.pull_request.state == 'open' && github.event.pull_request.draft == false
+    if: github.event.pull_request.state == 'open' && github.event.pull_request.draft == false && github.event.pull_request.user.login != 'dependabot[bot]'
     runs-on: ubuntu-latest
     env:
       COMMITCHECK_PACKAGE: github.com/AlonaBot/AlonaBot/scripts/commitcheck@v0.6.0
