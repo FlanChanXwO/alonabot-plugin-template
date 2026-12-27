@@ -30,7 +30,7 @@ The script replaces the module path, imports, package names, directories, plugin
 
 ## Run the example
 
-Use the Go version declared in `go.mod` (managed with asdf locally). Keep the template's SDK declaration `latest` and obtain it with the same command used in CI:
+Use the Go version declared in `go.mod` (managed with asdf locally). Run the first command only when `go.mod` still declares the SDK as `latest`:
 
 ```fish
 go get github.com/AlonaBot/AlonaBot@latest
@@ -41,7 +41,7 @@ alonabot run . --data-dir ./data
 
 Add the Go bin directory to PATH. Type `/hello` in the interactive terminal: the default reply is `Hello AlonaBot`. Development mode reloads source changes. Configuration, supported locales and platform usage are described in [usage](README.md#configuration-and-languages).
 
-Go resolves `latest` to a concrete version and updates `go.mod`/`go.sum`. Review those changes in your derived repository. CI and releases retain the organization template's `go get ...@latest` step.
+Go resolves `latest` to a concrete version and updates `go.mod`/`go.sum`. Review and commit both files in your derived repository. CI and releases use the pinned SDK version after initialization.
 
 ## Develop, test and release
 
@@ -56,7 +56,7 @@ alonabot test .
 alonabot pack . --target linux/amd64 --out bin
 ```
 
-[plugin_test.go](plugin_test.go) is an integration test using real Core and a test Adapter. For releases, update `plugin.yaml` and both `changelog/<version>/en-US.md` and `zh-CN.md`, then push a matching `v*` tag. The release workflow packages five platforms using `scripts/release.sh` and publishes bilingual notes.
+[plugin_test.go](plugin_test.go) is an integration test using real Core and a test Adapter. For releases, update `plugin.yaml` and both `changelog/<version>/en-US.md` and `zh-CN.md`, then push a matching `v*` tag. In derived repositories, the workflow uses `scripts/release.sh` with `--notes-only` to prepare bilingual notes, then packages and verifies five platforms before publishing automatically.
 
 - [Usage](README.md#configuration-and-languages) · [Development](docs/agent/development.md) · [Releasing](docs/agent/releasing.md)
 - [Contributing](CONTRIBUTING.md) · [Coding standards](docs/agent/coding-standards.md)

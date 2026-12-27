@@ -30,7 +30,7 @@ bash scripts/rename.sh AlonaBot builtin
 
 ## 运行示例
 
-使用 `go.mod` 声明的 Go 版本，本地由 asdf 管理。保留模板的 SDK 声明 `latest`，按 CI 相同方式拉取：
+使用 `go.mod` 声明的 Go 版本，本地由 asdf 管理。仅在 `go.mod` 仍将 SDK 声明为 `latest` 时执行第一条命令：
 
 ```fish
 go get github.com/AlonaBot/AlonaBot@latest
@@ -41,7 +41,7 @@ alonabot run . --data-dir ./data
 
 将 Go bin 目录加入 PATH。在交互终端输入 `/hello`，默认回复 `Hello AlonaBot`。开发模式会在源码变化后重载。配置、语言和平台使用见[使用指南](README.zh-CN.md#配置与语言)。
 
-Go 会将 `latest` 解析为具体版本并更新 `go.mod`/`go.sum`，派生仓库中应审阅这些变化。CI 与发布保留组织模板的 `go get ...@latest` 步骤。
+Go 会将 `latest` 解析为具体版本并更新 `go.mod`/`go.sum`，在派生仓库中审阅并提交这两个文件，后续 CI 和发布工作流沿用锁定版本。
 
 ## 开发、测试与发布
 
@@ -56,7 +56,7 @@ alonabot test .
 alonabot pack . --target linux/amd64 --out bin
 ```
 
-[plugin_test.go](plugin_test.go) 使用真实 Core 与测试 Adapter 进行集成测试。发布时更新 `plugin.yaml` 与 `changelog/<版本>/en-US.md`、`zh-CN.md`，推送匹配的 `v*` 标签。发布工作流通过 `scripts/release.sh` 打包五平台归档并生成双语说明。
+[plugin_test.go](plugin_test.go) 使用真实 Core 与测试 Adapter 进行集成测试。发布时更新 `plugin.yaml` 与 `changelog/<版本>/en-US.md`、`zh-CN.md`，推送匹配的 `v*` 标签。派生仓库的发布工作流调用 `scripts/release.sh` 生成双语说明，完成五平台打包和校验后自动发布。
 
 - [使用](README.zh-CN.md#配置与语言) · [开发](docs/agent/development.md) · [发布](docs/agent/releasing.md)
 - [贡献指南](CONTRIBUTING.zh-CN.md) · [编码规范](docs/agent/coding-standards.md)
