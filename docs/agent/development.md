@@ -45,7 +45,7 @@ alonabot test .
 
 改名后使用新路径执行格式化。`plugin_test.go` 通过真实 Core 与测试 Adapter 覆盖 `/hello` 的默认和自定义配置回复。只提交集成测试。临时单元与边界测试放已忽略的 `*_local_test.go`，一次性脚本放已忽略的 `tmp/test/`。PR 记录实际命令、平台、结果、新增的提交测试行数和未运行项。
 
-CI 按变更路径选择检查，运行 vet、带 race 的集成测试，并为 linux/amd64、linux/arm64、windows/amd64、darwin/amd64、darwin/arm64 做 pure-Go 构建。资源变更触发 `alonabot check .` 和 `alonabot test .` 离线加载。交叉编译验证构建，平台行为另需对应证据。
+PR 先检查仓库文件范围与空白字符。涉及 Go、组件资源、脚本或工作流的改动再运行 gofmt、golangci-lint、`go build ./...` 和 `go test ./...`。合入 `main` 后跳过重复检查。五平台打包和归档验证见[发布指南](releasing.md)。
 
 手动交叉编译：
 
