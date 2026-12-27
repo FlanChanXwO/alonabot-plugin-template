@@ -24,7 +24,9 @@ gh pr checks PR_NUMBER
 gh run view RUN_ID --log-failed
 ```
 
-`Repository` 检查空白与 main 文件范围；`Component checks` 只在改动 Go、依赖、组件资源或 CI 时运行。没有运行组件检查不等于验证通过。
+PR 中先看 `Repository` 选择了哪些路径，再核对当前 head 的 `Component checks` 及各步骤。区分成功、跳过、等待和失败，跳过的测试按未运行记录。
+
+从当前插件根目录读取 `.github/workflows/ci.yml` 和 `.github/workflows/release.yml`。手动检查以该仓实际步骤为准。模板仓自身跳过发布。获准推送标签后，核对版本、来源、发行说明及五平台验包结果。使用 `release-approval` 的官方组件还须等质量检查和草稿就绪，由指定维护者本人批准公开。采用自动发布的派生仓在验包通过后直接核对公开附件。
 
 ## 修复 CI 的实际原因
 
