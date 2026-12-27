@@ -30,7 +30,7 @@ bash scripts/rename.sh AlonaBot builtin
 
 ## 运行示例
 
-使用 `go.mod` 声明的 Go 版本，本地由 asdf 管理。仅在 `go.mod` 仍将 SDK 声明为 `latest` 时执行第一条命令：
+使用 `go.mod` 声明的 Go 版本，本地由 asdf 管理。SDK v0.7.0 要求 Go 1.27.5 或更高版本。仅在 `go.mod` 仍将 SDK 声明为 `latest` 时执行第一条命令：
 
 ```fish
 go get github.com/AlonaBot/AlonaBot@latest
