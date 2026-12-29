@@ -30,7 +30,7 @@ The script replaces the module path, imports, package names, directories, plugin
 
 ## Run the example
 
-Use the Go version declared in `go.mod` (managed with asdf locally). SDK v0.7.0 requires Go 1.27.5 or later. Run the first command only when `go.mod` still declares the SDK as `latest`:
+Use the Go version declared in `go.mod` (managed with asdf locally). Run the first command only when `go.mod` still declares the SDK as `latest`:
 
 ```fish
 go get github.com/AlonaBot/AlonaBot@latest
